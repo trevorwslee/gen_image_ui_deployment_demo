@@ -54,6 +54,7 @@
     services:
       gen_image_ui:
           image: trevorwslee/gen-image-ui:0.1.1  # set the desired tag; e.g. 0.1.1, latest, dev
+          user: "${UID}:${GID}"
           container_name: gen_image_ui
           ports:
             - "8080:3000"

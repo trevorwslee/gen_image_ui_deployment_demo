@@ -77,6 +77,7 @@ In the folder specific for `gen_image_ui` deployment, say `gen_image_ui_deployme
     services:
       gen_image_ui:
           image: trevorwslee/gen-image-ui:0.4.1  # set the desired tag; e.g. 0.4.1, latest, dev
+          user: "${UID}:${GID}"
           container_name: gen_image_ui
           ports:
             - "8080:3000"
@@ -88,6 +89,7 @@ In the folder specific for `gen_image_ui` deployment, say `gen_image_ui_deployme
     ```
   This is the Docker compose file for deployment of `gen_image_ui`. Notice
   - The Docker container name will be `gen_image_ui`.
+  - The user is set to `${UID}:${GID}`, which ensures that the container runs with the same user and group IDs as the host system user.
   - The port mapping is `8080:3000`, which means you can access the `gen_image_ui` at `http://localhost:8080` in your browser. Rather than `8080`, you may have your preferred port for `gen_image_ui`.
   - The volume mapping is `./storage:/app/backend/storage`, which means that the `gen_image_ui` Docker container will use the subfolder `storage` for configurations and data storage, as hinted previously.
   - The environment variable `TZ` is set to `Asia/Hong_Kong` for setting the timezone. You can set it to one that matches your location. You may want to refer to [List of tz database time zones](https://en.wikipedia.org/wiki/List_of_tz_database_time_zones) for the value of `TZ`. 
