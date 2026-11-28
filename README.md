@@ -76,7 +76,7 @@ In the folder specific for `gen_image_ui` deployment, say `gen_image_ui_deployme
     ```
     services:
       gen_image_ui:
-          image: trevorwslee/gen-image-ui:0.4.1  # set the desired tag; e.g. 0.4.1, latest, dev
+          image: trevorwslee/gen-image-ui:0.4.2  # set the desired tag; e.g. 0.4.2, latest, dev
           user: "${UID}:${GID}"
           container_name: gen_image_ui
           ports:
